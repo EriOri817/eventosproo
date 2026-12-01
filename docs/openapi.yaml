@@ -1,0 +1,163 @@
+openapi: 3.1.0
+info:
+  title: EventosPro API
+  version: 1.0.0
+  description: API de catálogo, disponibilidad, leads y pedidos para integraciones con Odoo.
+servers:
+  - url: http://localhost:3000
+    description: Local
+  - url: https://TU-DOMINIO
+    description: Producción
+security:
+  - bearerAuth: []
+paths:
+  /api/health:
+    get:
+      summary: Estado general
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  mode: { type: string, enum: [demo, odoo] }
+                  odoo: { type: boolean }
+                  stripe: { type: boolean }
+  /api/odoo/health:
+    get:
+      summary: Estado de Odoo
+      responses:
+        "200":
+          description: Conectado
+        "503":
+          description: Sin conexión
+  /api/v1/catalog:
+    get:
+      summary: Catálogo
+      parameters:
+        - in: query
+          name: kind
+          schema:
+            type: string
+            enum: [package, product, service, staff]
+        - in: query
+          name: eventType
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Catálogo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CatalogItem"
+                  meta:
+                    type: object
+                    properties:
+                      count: { type: integer }
+                      currency: { type: string }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/availability:
+    get:
+      summary: Disponibilidad por SKU
+      parameters:
+        - in: query
+          name: sku
+          required: true
+          schema: { type: string }
+        - in: query
+          name: date
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Disponibilidad informativa
+        "404":
+          description: SKU no encontrado
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/leads:
+    post:
+      summary: Crear lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Lead creado
+        "422":
+          description: Validación
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/orders/{ref}:
+    get:
+      summary: Consultar pedido
+      parameters:
+        - in: path
+          name: ref
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Pedido
+        "404":
+          description: No encontrado
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: INTEGRATION_API_KEY
+  responses:
+    Unauthorized:
+      description: API key inválida o ausente
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string }
+  schemas:
+    CatalogItem:
+      type: object
+      properties:
+        sku: { type: string }
+        name: { type: string }
+        kind:
+          type: string
+          enum: [package, product, service, staff]
+        price: { type: number }
+        unit: { type: string }
+        unitLabel: { type: string }
+        stock: { type: number, nullable: true }
+        category: { type: string }
+        eventTypes:
+          type: array
+          items: { type: string }
+    LeadInput:
+      type: object
+      required: [name, email, phone, eventType, message]
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        eventType: { type: string }
+        eventDate: { type: string, format: date }
+        guests: { type: integer, minimum: 1 }
+        budget: { type: number, minimum: 0 }
+        message: { type: string }
+        source: { type: string }

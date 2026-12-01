@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Producción
+.vercel/
+.vercelignore
+
+# Variables de entorno: nunca subir secretos
+.env
+.env.*
+!.env.example
+!.env.odoo.example
+
+# Datos locales y artefactos
+.data/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+Thumbs.db
+
+# Herramientas de agentes / Stripe skills
+.agents/
+
+# Archivos temporales
+*.tsbuildinfo

@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { CollectionPage } from "@/components/site/collection-page";
+
+export const metadata: Metadata = {
+  title: "Paquetes para eventos",
+  description:
+    "Paquetes de boda, XV años, eventos corporativos y celebraciones con montaje, producción y coordinación incluidos.",
+};
+
+export default function PaquetesPage() {
+  return (
+    <CollectionPage
+      kind="package"
+      eyebrow="Paquetes"
+      title="Una base lista para brillar."
+      description="Elige un paquete y personalízalo con productos, servicios y personal. Todos incluyen montaje, coordinación y proveedores de confianza."
+      image="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=82"
+      bullets={["Montaje incluido", "Precios en MXN", "Anticipo del 50%", "Personalizable"]}
+    />
+  );
+}
