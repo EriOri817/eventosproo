@@ -16,7 +16,7 @@ export default function ProductosPage() {
       eyebrow="Productos"
       title="Productos y mobiliario"
       description="Sillas, mesas, carpas, audio, iluminación y pantallas. Renta por pieza o por evento, con montaje y soporte técnico."
-      image="https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1400&q=82"
+      image="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=82"
       bullets={["Renta flexible", "Montaje disponible", "Equipo profesional", "Stock en tiempo real"]}
     />
   );

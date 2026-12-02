@@ -33,3 +33,4 @@ Thumbs.db
 
 # Archivos temporales
 *.tsbuildinfo
+.taste-skill/

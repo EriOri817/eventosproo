@@ -49,8 +49,17 @@ Proyecto académico para **Negocios Electrónicos II** (TecNM), desplegable en V
 - Zod (validación)
 - `jose` (sesión JWT HttpOnly)
 - Stripe Node SDK
-- Odoo Online / Odoo 19
+- Odoo Online / Odoo 20
 - Vercel (deploy)
+
+### Dirección de diseño
+
+- Tipografía editorial: **Instrument Serif** para titulares e **Instrument Sans** para texto.
+- Paleta cálida de papel, tinta y terracota; el color festivo viene de la fotografía y de un solo acento.
+- Portada organizada como pantallas: hero, paquetes, eventos recientes, cómo reservar, personal y preguntas.
+- Sin testimonios, calificaciones ni métricas inventadas. Los datos que se muestran salen del catálogo y de la operación.
+- Movimiento discreto: botones que responden, imágenes que acercan 3 % y tarjetas que se elevan 2 px.
+- Sin degradados de texto, “eyebrows” en mayúsculas, tarjetas flotantes múltiples ni carruseles automáticos.
 
 ---
 

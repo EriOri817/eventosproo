@@ -86,7 +86,7 @@ export default async function CheckoutSuccessPage({
             </p>
             <h1 className="mt-2 font-display text-4xl leading-[1.0] font-semibold tracking-[-0.05em] sm:text-5xl">
               {paid
-                ? "¡Tu evento ya tiene fecha!"
+                ? "Tu evento ya tiene fecha."
                 : stripeError
                   ? "No pudimos verificar el pago."
                   : "Estamos confirmando tu pago."}

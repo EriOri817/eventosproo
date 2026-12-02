@@ -54,7 +54,7 @@ export function CheckoutForm({
   const [loading, setLoading] = useState(false);
 
   if (!ready) {
-    return <div className="h-96 animate-pulse rounded-3xl bg-ink/5" />;
+    return <div className="h-96 animate-pulse rounded-xl bg-ink/5" />;
   }
 
   if (!items.length) {
@@ -337,7 +337,7 @@ export function CheckoutForm({
       </div>
 
       <aside className="lg:sticky lg:top-28">
-        <div className="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-xl">
+        <div className="rounded-xl border border-ink/10 bg-paper p-6">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-magenta">
             Tu pedido
           </p>

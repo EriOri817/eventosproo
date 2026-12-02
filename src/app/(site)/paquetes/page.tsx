@@ -16,7 +16,7 @@ export default function PaquetesPage() {
       eyebrow="Paquetes"
       title="Paquetes para tu evento"
       description="Elige una base y agrégale mobiliario, servicios o personal. Los paquetes incluyen montaje, coordinación y proveedores confirmados para la fecha."
-      image="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=82"
+      image="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=82"
       bullets={["Montaje incluido", "Precios en MXN", "Anticipo del 50%", "Personalizable"]}
     />
   );

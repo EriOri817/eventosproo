@@ -93,7 +93,7 @@ export function CartDrawer() {
               {items.map((item) => (
                 <div
                   key={item.sku}
-                  className="flex gap-3 rounded-3xl border border-ink/10 bg-white p-3"
+                  className="flex gap-3 rounded-xl border border-ink/10 bg-paper p-3"
                 >
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-ink/5">
                     <Image

@@ -16,7 +16,7 @@ export default function PersonalPage() {
       eyebrow="Personal"
       title="Personal para eventos"
       description="Meseros, bartenders, chefs, fotógrafos y coordinadores. Contrata por hora al equipo que tu evento necesita."
-      image="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=1400&q=82"
+      image="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=82"
       bullets={["Por hora", "Perfiles verificados", "Uniforme incluido", "Coordinación"]}
     />
   );

@@ -53,7 +53,7 @@ export default async function AccountOrderDetailPage({
         Volver a mis pedidos
       </Link>
 
-      <div className="mt-4 rounded-[2rem] border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
+      <div className="mt-4 rounded-xl border border-ink/10 bg-paper p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-magenta">

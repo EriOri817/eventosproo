@@ -159,7 +159,7 @@
   }
 
   .btn-small {
-    @apply h-9 px-4 text-[13px];
+    @apply h-11 px-4 text-[13px];
   }
 
   .card {

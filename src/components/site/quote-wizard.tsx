@@ -171,9 +171,7 @@ export function QuoteWizard({
         <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-aqua/10 text-aqua">
           <Check className="h-10 w-10" />
         </span>
-        <h2 className="mt-6 font-display text-3xl font-semibold">
-          Tu idea ya está en buenas manos.
-        </h2>
+        <h2 className="mt-6 font-display text-3xl">Solicitud enviada.</h2>
         <p className="mt-3 text-sm leading-7 text-muted">
           Recibimos tu solicitud para un evento de {eventType} con {guests}{" "}
           invitados. Un asesor te contactará por correo o WhatsApp.

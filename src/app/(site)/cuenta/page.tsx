@@ -44,7 +44,7 @@ export default async function AccountPage() {
 
   return (
     <div>
-      <div className="rounded-[2rem] bg-ink p-6 text-cream sm:p-8">
+      <div className="rounded-xl bg-ink p-6 text-cream sm:p-8">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lemon">
           Tu espacio
         </p>
@@ -101,7 +101,7 @@ export default async function AccountPage() {
       </div>
 
       {upcoming[0] ? (
-        <div className="mt-6 rounded-3xl border border-aqua/20 bg-aqua/5 p-5">
+        <div className="mt-6 rounded-xl border border-ink/10 bg-paper p-5">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#00776e]">
             Tu próximo evento
           </p>

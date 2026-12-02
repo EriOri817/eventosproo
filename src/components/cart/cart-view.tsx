@@ -34,15 +34,15 @@ export function CartView() {
   if (!ready) {
     return (
       <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="h-64 animate-pulse rounded-3xl bg-ink/5" />
-        <div className="h-64 animate-pulse rounded-3xl bg-ink/5" />
+        <div className="h-64 animate-pulse rounded-xl bg-ink/5" />
+        <div className="h-64 animate-pulse rounded-xl bg-ink/5" />
       </div>
     );
   }
 
   if (!items.length) {
     return (
-      <div className="mx-auto max-w-xl rounded-[2rem] border border-ink/10 bg-white p-10 text-center shadow-lg">
+      <div className="mx-auto max-w-xl rounded-xl border border-ink/10 bg-paper p-10 text-center">
         <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-lemon/35 text-ink">
           <ShoppingBag className="h-9 w-9" strokeWidth={1.5} />
         </span>
@@ -255,7 +255,7 @@ export function CartView() {
       </div>
 
       <aside className="lg:sticky lg:top-28">
-        <div className="rounded-[2rem] border border-ink/10 bg-ink p-6 text-cream shadow-xl">
+        <div className="rounded-xl border border-ink/10 bg-ink p-6 text-cream">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lemon">
             Resumen del pedido
           </p>

@@ -15,7 +15,7 @@ export default async function AccountLayout({
   return (
     <section className="section-space">
       <div className="page-shell grid gap-6 lg:grid-cols-[250px_1fr] lg:items-start">
-        <aside className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm lg:sticky lg:top-28">
+        <aside className="rounded-xl border border-ink/10 bg-paper p-5 lg:sticky lg:top-28">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-coral to-magenta text-sm font-bold text-white">
               {getInitials(session.name)}

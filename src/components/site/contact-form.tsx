@@ -53,12 +53,10 @@ export function ContactForm() {
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-aqua">
           <Check className="h-8 w-8" />
         </span>
-        <h3 className="mt-5 font-display text-2xl font-semibold">
-          ¡Mensaje recibido!
-        </h3>
+        <h3 className="mt-5 font-display text-2xl">Mensaje recibido.</h3>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Un asesor te contactará en menos de 24 horas hábiles. Si es urgente,
-          escríbenos por WhatsApp.
+          Un asesor revisará tu solicitud y te enviará los siguientes pasos. Si
+          es urgente, escríbenos por WhatsApp.
         </p>
         <a
           href={`https://wa.me/${siteConfig.whatsapp}`}

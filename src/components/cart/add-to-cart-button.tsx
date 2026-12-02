@@ -47,7 +47,7 @@ export function AddToCartButton({
     <button
       type="button"
       onClick={handleAdd}
-      className={cn("btn-primary", className)}
+      className={cn(className ?? "btn-primary")}
     >
       <ShoppingBag className="h-4 w-4" />
       {label ??
