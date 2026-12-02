@@ -418,7 +418,21 @@ export async function createOdooPortalUser(input: {
     ["res_id"],
     { limit: 1 },
   );
-  const portalGroupId = portalData[0]?.res_id;
+  let portalGroupId = portalData[0]?.res_id;
+  if (!portalGroupId) {
+    const groups = await odooSearchRead<{ id: number }>(
+      "res.groups",
+      [["name", "ilike", "portal"]],
+      ["id"],
+      { limit: 1 },
+    );
+    portalGroupId = groups[0]?.id;
+  }
+  if (!portalGroupId) {
+    throw new OdooError(
+      "No se encontró el grupo Portal en Odoo. No se creó el usuario para evitar asignar permisos internos.",
+    );
+  }
 
   const vals: OdooParams = {
     name: input.name,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
-import { getSiteUrl } from "@/lib/env";
+import { getSiteUrl, isDemoMode } from "@/lib/env";
 import { getCatalogItems, createOrder } from "@/lib/odoo/repository";
 import { createStripeCheckoutSession } from "@/lib/stripe";
 import { checkoutSchema, zodMessage } from "@/lib/validation";
@@ -26,6 +26,14 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = checkoutSchema.safeParse(body);
     if (!parsed.success) return jsonError(zodMessage(parsed.error), 422);
+
+    const stripeConfigured = Boolean(process.env.STRIPE_SECRET_KEY);
+    if (!stripeConfigured && !isDemoMode()) {
+      return jsonError(
+        "Stripe no está configurado. Agrega STRIPE_SECRET_KEY o contacta a un asesor para pagar por transferencia.",
+        503,
+      );
+    }
 
     const catalog = await getCatalogItems();
     const serverItems: CartItem[] = [];
@@ -56,7 +64,11 @@ export async function POST(request: Request) {
     if (subtotal <= 0) return jsonError("El carrito no tiene un total válido.");
 
     const session = await getSession();
-    const ref = generateOrderRef();
+    const idempotencyKey = parsed.data.clientOrderId
+      ?.replace(/[^a-zA-Z0-9]/g, "")
+      .slice(0, 24)
+      .toUpperCase();
+    const ref = idempotencyKey ? `EP-${idempotencyKey}` : generateOrderRef();
     const order = await createOrder({
       ref,
       customer: parsed.data.customer,
@@ -69,7 +81,7 @@ export async function POST(request: Request) {
     });
 
     const siteUrl = getSiteUrl();
-    if (!process.env.STRIPE_SECRET_KEY) {
+    if (!stripeConfigured) {
       return NextResponse.json({
         ok: true,
         ref: order.ref,

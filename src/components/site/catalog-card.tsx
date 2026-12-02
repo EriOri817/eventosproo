@@ -23,7 +23,11 @@ export function CatalogCard({
   return (
     <article className="card-hover group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[4/3] overflow-hidden bg-ink/5">
-        <Link href={itemHref(item)} aria-label={`Ver ${item.name}`}>
+        <Link
+          href={itemHref(item)}
+          aria-label={`Ver ${item.name}`}
+          className="absolute inset-0"
+        >
           <Image
             src={item.image}
             alt={item.name}

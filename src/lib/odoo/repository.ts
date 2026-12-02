@@ -364,6 +364,46 @@ async function createOdooSaleOrder(
   input: CreateOrderInput,
   totals: ReturnType<typeof calculateTotals>,
 ): Promise<Order> {
+  const existing = await odooSearchRead<OdooSaleOrder>(
+    "sale.order",
+    [["client_order_ref", "=", input.ref]],
+    [
+      "id",
+      "name",
+      "partner_id",
+      "amount_total",
+      "amount_tax",
+      "amount_untaxed",
+      "state",
+      "date_order",
+      "commitment_date",
+      "client_order_ref",
+      "note",
+      "invoice_status",
+    ],
+    { limit: 1 },
+  );
+  if (existing[0]) {
+    return {
+      ...mapSaleOrder(existing[0]),
+      customer: input.customer,
+      event: input.event,
+      items: input.items.map((item) => ({
+        sku: item.sku,
+        name: item.name,
+        kind: item.kind,
+        unitPrice: item.unitPrice,
+        quantity: item.quantity,
+        hours: item.hours,
+        total: lineTotal(item),
+      })),
+      subtotal: totals.subtotal,
+      tax: totals.tax,
+      total: totals.total,
+      deposit: totals.deposit,
+    };
+  }
+
   const productRecords = await odooSearchRead<{
     id: number;
     default_code: string | false;

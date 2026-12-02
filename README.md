@@ -303,6 +303,8 @@ npm.cmd run build
 
 Pruebas incluidas: cálculo de líneas, IVA, anticipo, validaciones Zod, RFC, utilidades de formato y enmascarado de secretos.
 
+Resultados de la verificación local: [docs/PRUEBAS.md](docs/PRUEBAS.md).
+
 ---
 
 ## Notas académicas

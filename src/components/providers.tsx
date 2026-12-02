@@ -7,6 +7,7 @@ import { useCart } from "@/lib/cart-store";
 export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     useCart.persist.rehydrate();
+    useCart.getState().setHydrated(true);
   }, []);
 
   return (

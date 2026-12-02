@@ -13,6 +13,15 @@ Se usó **Stripe Checkout hospedado** para pagos únicos en MXN, que es la recom
 - Firma verificada con `stripe.webhooks.constructEventAsync`.
 - Idempotencia basada en `stripeSessionId` y metadata del pedido.
 
+## Sandbox de desarrollo
+
+Durante la puesta en marcha se creó un **sandbox temporal de Stripe** con `stripe sandboxes create`. Sus claves están únicamente en `.env.local` y no se versionan.
+
+- Expira el **8 de diciembre de 2026**.
+- Reclámalo con `stripe sandboxes claim` o desde el enlace que entrega el CLI.
+- Si expira, crea uno nuevo y reemplaza `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` y `STRIPE_WEBHOOK_SECRET`.
+- El secreto que imprime `stripe listen` es para desarrollo local; en producción usa el signing secret del endpoint del Dashboard.
+
 ## Configuración
 
 ### Claves
