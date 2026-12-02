@@ -36,15 +36,13 @@ export function ItemPurchasePanel({ item }: { item: CatalogItem }) {
   }
 
   return (
-    <div className="rounded-3xl border border-ink/10 bg-white p-5 shadow-[0_16px_40px_rgba(36,16,47,0.06)]">
+    <div className="rounded-xl border border-ink/10 bg-paper p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-display text-3xl font-semibold tracking-[-0.045em]">
+          <p className="font-display text-3xl leading-tight">
             {formatCurrency(item.price)}
           </p>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-            {item.unitLabel}
-          </p>
+          <p className="text-xs text-muted">{item.unitLabel}</p>
         </div>
         {item.compareAt ? (
           <p className="text-sm text-muted line-through">
@@ -97,13 +95,9 @@ export function ItemPurchasePanel({ item }: { item: CatalogItem }) {
         ) : null}
       </div>
 
-      <div className="mt-5 flex items-center justify-between rounded-2xl bg-lemon/25 px-4 py-3">
-        <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink/60">
-          Total estimado
-        </span>
-        <span className="font-display text-2xl font-semibold">
-          {formatCurrency(total)}
-        </span>
+      <div className="mt-5 flex items-center justify-between rounded-lg bg-cream px-4 py-3">
+        <span className="text-sm text-muted">Total estimado</span>
+        <span className="font-display text-2xl">{formatCurrency(total)}</span>
       </div>
 
       <button
@@ -114,8 +108,8 @@ export function ItemPurchasePanel({ item }: { item: CatalogItem }) {
         <ShoppingBag className="h-4 w-4" />
         {item.kind === "staff" ? "Contratar personal" : "Agregar al carrito"}
       </button>
-      <p className="mt-3 text-center text-[11px] leading-5 text-muted">
-        Precio antes de IVA. Anticipo del 50% al confirmar. Sujeto a
+      <p className="mt-3 text-center text-xs leading-5 text-muted">
+        Precio antes de IVA. Anticipo del 50 % al confirmar. Sujeto a
         disponibilidad para tu fecha.
       </p>
     </div>

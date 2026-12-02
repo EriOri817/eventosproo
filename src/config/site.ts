@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "EventosPro",
   legalName: "EventosPro Experiencias S.A. de C.V.",
-  tagline: "Momentos que se sienten, eventos que se recuerdan.",
+  tagline: "Eventos privados y corporativos en CDMX",
   description:
-    "Paquetes, mobiliario, servicios y personal para bodas, XV años, eventos corporativos y celebraciones inolvidables en México.",
+    "Paquetes, mobiliario, banquetes y personal para bodas, XV años y eventos de empresa en Ciudad de México.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
     "http://localhost:3000",

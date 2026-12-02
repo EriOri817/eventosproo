@@ -10,7 +10,7 @@ export default function CheckoutCancelPage() {
   return (
     <section className="section-space">
       <div className="page-shell">
-        <div className="mx-auto max-w-xl rounded-[2rem] border border-ink/10 bg-white p-8 text-center shadow-lg sm:p-12">
+        <div className="mx-auto max-w-xl rounded-xl border border-ink/10 bg-paper p-8 text-center sm:p-12">
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-lemon/35 text-ink">
             <HelpCircle className="h-8 w-8" />
           </span>

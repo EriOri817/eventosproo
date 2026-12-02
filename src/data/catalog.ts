@@ -71,9 +71,9 @@ export const packages: CatalogItem[] = [
     name: "Esencial",
     slug: "paquete-esencial",
     shortDescription:
-      "La base perfecta para una celebración íntima, bonita y sin complicaciones.",
+      "Mobiliario, música y coordinación para 30 a 50 invitados.",
     description:
-      "Un paquete pensado para 30 a 50 invitados. Incluye montaje, mobiliario, música y coordinación para que tú solo te ocupes de disfrutar. Ideal para cumpleaños, baby showers y reuniones familiares.",
+      "Un paquete para 30 a 50 invitados. Incluye montaje, mobiliario, música y coordinación. Ideal para cumpleaños, baby showers y reuniones familiares.",
     price: 28900,
     compareAt: 34900,
     unit: "evento",
@@ -110,9 +110,9 @@ export const packages: CatalogItem[] = [
     name: "Fiesta Total",
     slug: "paquete-fiesta-total",
     shortDescription:
-      "Mobiliario premium, música, foto y barra para una fiesta que se siente.",
+      "Mobiliario, música, fotografía y barra para 60 a 100 invitados.",
     description:
-      "Nuestro paquete más pedido para 60 a 100 invitados. Combina una producción visual vibrante con gastronomía, barra y entretenimiento. Perfecto para XV años, cumpleaños y celebraciones con pista de baile.",
+      "Un paquete para 60 a 100 invitados. Incluye mobiliario, pista de baile, banquete, barra, fotografía y coordinación. Ideal para XV años, cumpleaños y celebraciones con baile.",
     price: 64900,
     compareAt: 79900,
     unit: "evento",
@@ -151,9 +151,9 @@ export const packages: CatalogItem[] = [
     name: "Boda de Ensueño",
     slug: "paquete-boda-de-ensueno",
     shortDescription:
-      "Una boda cinematográfica con diseño floral, banquete y coordinación total.",
+      "Ceremonia y recepción con diseño floral, banquete, foto y video.",
     description:
-      "Diseñado para 100 a 150 invitados. Incluye ceremonia, recepción, diseño floral, banquete, foto y video, música en vivo y un equipo completo para que la única protagonista sea la pareja.",
+      "Un paquete para 100 a 150 invitados. Incluye ceremonia, recepción, diseño floral, banquete, foto y video, música y coordinación durante el evento.",
     price: 129900,
     compareAt: 159900,
     unit: "evento",
@@ -194,9 +194,9 @@ export const packages: CatalogItem[] = [
     name: "XV Espectacular",
     slug: "paquete-xv-espectacular",
     shortDescription:
-      "Producción, efectos y una pista de baile que no se olvida.",
+      "Producción, efectos y pista de baile para 80 a 150 invitados.",
     description:
-      "Para 80 a 150 invitados. Un show visual con pista iluminada, efectos especiales, foto y video, edecanes y animación. La fiesta de XV que todas tus amigas van a recordar.",
+      "Un paquete para 80 a 150 invitados. Incluye pista iluminada, efectos especiales, foto y video, edecanes, animación y coordinación.",
     price: 89900,
     compareAt: 109900,
     unit: "evento",
@@ -235,9 +235,9 @@ export const packages: CatalogItem[] = [
     name: "Corporativo Pro",
     slug: "paquete-corporativo-pro",
     shortDescription:
-      "Imagen de marca, producción y logística para eventos de empresa.",
+      "Montaje, audio, pantalla y logística para 50 a 300 asistentes.",
     description:
-      "Para 50 a 300 asistentes. Montaje profesional, audio, pantalla LED, registro, coffee break y personal de apoyo. Ideal para convenciones, lanzamientos y posadas corporativas.",
+      "Un paquete para 50 a 300 asistentes. Incluye montaje, audio, pantalla LED, registro, coffee break y personal de apoyo. Ideal para convenciones y lanzamientos.",
     price: 54900,
     compareAt: 69900,
     unit: "evento",
@@ -338,7 +338,7 @@ export const products: CatalogItem[] = [
     kind: "product",
     name: "Pista de baile LED",
     slug: "pista-de-baile-led",
-    shortDescription: "El centro de la fiesta, con luz y textura.",
+    shortDescription: "Pista de 6 × 6 m con paneles LED y operador.",
     description:
       "Pista de baile de 6 × 6 metros con paneles LED y control de iluminación. Incluye montaje y operador.",
     price: 6800,
@@ -358,7 +358,7 @@ export const products: CatalogItem[] = [
     kind: "product",
     name: "Audio profesional",
     slug: "audio-profesional",
-    shortDescription: "Sonido nítido para discursos, música y shows.",
+    shortDescription: "Bocinas, subwoofers y micrófonos para el evento.",
     description:
       "Sistema de audio profesional con bocinas, subwoofers, micrófonos inalámbricos y operador. Configuración para interiores y exteriores.",
     price: 8500,
@@ -378,7 +378,7 @@ export const products: CatalogItem[] = [
     kind: "product",
     name: "Iluminación ambiental",
     slug: "iluminacion-ambiental",
-    shortDescription: "Transforma el ambiente con luz cálida y color.",
+    shortDescription: "Luces robóticas, washes y guirnaldas para el montaje.",
     description:
       "Paquete de iluminación con luces robóticas, washes, guirnaldas y ambientación. Incluye diseño y operador.",
     price: 7200,
@@ -418,7 +418,7 @@ export const products: CatalogItem[] = [
     kind: "product",
     name: "Vajilla premium",
     slug: "vajilla-premium",
-    shortDescription: "Servicio de mesa que eleva cada detalle.",
+    shortDescription: "Porcelana, cristalería y cubiertos para servicio formal.",
     description:
       "Vajilla de porcelana, cristalería y cubiertos para servicio formal. Se cotiza por persona e incluye lavado.",
     price: 95,
@@ -438,7 +438,7 @@ export const products: CatalogItem[] = [
     kind: "product",
     name: "Mantelería fina",
     slug: "manteleria-fina",
-    shortDescription: "Textiles que dan temperatura y elegancia a la mesa.",
+    shortDescription: "Manteles y servilletas de tela en colores coordinados.",
     description:
       "Manteles y servilletas de tela premium en colores coordinados. Incluye lavado y planchado.",
     price: 180,
@@ -478,7 +478,7 @@ export const products: CatalogItem[] = [
     kind: "product",
     name: "Photobooth 360°",
     slug: "photobooth-360",
-    shortDescription: "El recuerdo favorito de tus invitados.",
+    shortDescription: "Photobooth 360° con operador por 4 horas.",
     description:
       "Photobooth 360° con plataforma, iluminación, accesorios y envío digital de fotos. Incluye operador por 4 horas.",
     price: 4500,
@@ -600,7 +600,7 @@ export const services: CatalogItem[] = [
     kind: "service",
     name: "Video cinematográfico",
     slug: "video-cinematografico",
-    shortDescription: "Una película de tu evento, no solo un video.",
+    shortDescription: "Cobertura con dos cámaras, edición y teaser.",
     description:
       "Cobertura con dos cámaras, drone opcional, edición cinematográfica y entrega en alta calidad. Incluye teaser para redes.",
     price: 18500,
@@ -619,7 +619,7 @@ export const services: CatalogItem[] = [
     kind: "service",
     name: "DJ profesional",
     slug: "dj-profesional",
-    shortDescription: "Música que lee a tu público y mantiene la pista.",
+    shortDescription: "DJ con equipo propio, micrófono y playlist.",
     description:
       "DJ con equipo profesional, micrófono y playlist personalizada. 5 horas de música continua y coordinación con el itinerario.",
     price: 9500,
@@ -695,7 +695,7 @@ export const services: CatalogItem[] = [
     kind: "service",
     name: "Transporte de invitados",
     slug: "transporte-de-invitados",
-    shortDescription: "Llegar y volver, sin preocupaciones.",
+    shortDescription: "Autobús o van con chofer para traslado de invitados.",
     description:
       "Autobús o van con chofer para traslado de invitados. Incluye coordinación de horarios y regreso al punto de origen.",
     price: 7500,
@@ -714,7 +714,7 @@ export const services: CatalogItem[] = [
     kind: "service",
     name: "Limpieza post-evento",
     slug: "limpieza-post-evento",
-    shortDescription: "Cierra la noche sin pendientes al día siguiente.",
+    shortDescription: "Retiro de residuos y entrega de la sede.",
     description:
       "Equipo de limpieza para retiro de residuos, barrido, sanitización y entrega de la sede. Incluye insumos.",
     price: 3200,
@@ -736,7 +736,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Coordinador de evento",
     slug: "coordinador-de-evento",
-    shortDescription: "El cerebro que sincroniza proveedores, tiempos y equipo.",
+    shortDescription: "Coordina montaje, proveedores e itinerario.",
     description:
       "Coordinador con experiencia en eventos sociales y corporativos. Supervisa montaje, itinerario y ejecución. Se contrata por hora.",
     price: 450,
@@ -759,7 +759,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Mesero",
     slug: "mesero",
-    shortDescription: "Servicio de mesa impecable y atención cercana.",
+    shortDescription: "Servicio formal, montaje y atención a invitados.",
     description:
       "Mesero capacitado en servicio formal, montaje y atención a invitados. Uniforme incluido. Se contrata por hora.",
     price: 280,
@@ -782,7 +782,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Bartender",
     slug: "bartender",
-    shortDescription: "Coctelería clásica y de autor frente a tus invitados.",
+    shortDescription: "Coctelería clásica y de autor con equipo de barra.",
     description:
       "Bartender con equipo de barra, coctelería clásica y de autor. Se contrata por hora; incluye herramientas.",
     price: 350,
@@ -805,7 +805,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Chef",
     slug: "chef",
-    shortDescription: "Menús de autor y operación de cocina en sitio.",
+    shortDescription: "Menú de autor y operación de cocina en sitio.",
     description:
       "Chef ejecutivo para eventos con menú de autor, supervisión de cocina y montaje de platillos. Se contrata por hora.",
     price: 650,
@@ -828,7 +828,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Fotógrafo",
     slug: "fotografo",
-    shortDescription: "Mirada editorial para retratos y momentos espontáneos.",
+    shortDescription: "Cobertura de retrato y momentos del evento.",
     description:
       "Fotógrafo profesional con equipo propio para cobertura de evento. Se contrata por hora; edición básica incluida.",
     price: 550,
@@ -851,7 +851,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "DJ",
     slug: "dj",
-    shortDescription: "Sesión musical en vivo con lectura de pista.",
+    shortDescription: "Sesión musical con controladora y cabina.",
     description:
       "DJ con controladora y cabina para eventos. Se contrata por hora; coordinación musical previa incluida.",
     price: 700,
@@ -897,7 +897,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Guardia de seguridad",
     slug: "guardia-de-seguridad",
-    shortDescription: "Presencia discreta y control de accesos.",
+    shortDescription: "Control de accesos, rondines y coordinación con la sede.",
     description:
       "Guardia profesional para control de accesos, rondines y coordinación con la sede. Se contrata por hora.",
     price: 320,
@@ -920,7 +920,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Animador",
     slug: "animador",
-    shortDescription: "Energía, juegos y dinámicas para todas las edades.",
+    shortDescription: "Dinámicas y juegos para eventos familiares.",
     description:
       "Animador para fiestas, activaciones y eventos familiares. Incluye dinámicas, música y material. Se contrata por hora.",
     price: 450,
@@ -943,7 +943,7 @@ export const staff: CatalogItem[] = [
     kind: "staff",
     name: "Montajista",
     slug: "montajista",
-    shortDescription: "Montaje preciso, seguro y a tiempo.",
+    shortDescription: "Montaje de mobiliario, estructuras y equipo.",
     description:
       "Montajista para mobiliario, estructuras, audio e iluminación. Se contrata por hora; incluye herramientas básicas.",
     price: 300,
@@ -1034,6 +1034,7 @@ export const gallery = [
   { src: image("photo-1530103862676-de8c9debad1d"), alt: "Globos de cumpleaños", span: "" },
   { src: image("photo-1511578314322-379afb476865"), alt: "Evento corporativo", span: "" },
   { src: image("photo-1511285560929-80b456fea0bc"), alt: "Pareja de novios", span: "md:col-span-2" },
+  { src: image("photo-1527529482837-4698179dc6ce"), alt: "Cena de celebración", span: "" },
 ];
 
 export const stats = [

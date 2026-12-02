@@ -19,9 +19,9 @@ export default function CartPage() {
           <ChevronRight className="h-3 w-3" />
           <span className="text-ink">Carrito</span>
         </div>
-        <h1 className="display-title">Tu evento, casi listo.</h1>
+        <h1 className="display-title">Carrito</h1>
         <p className="body-copy mt-3 max-w-2xl">
-          Revisa los detalles, ajusta cantidades y continúa al pago seguro.
+          Revisa los datos del evento, ajusta cantidades y continúa al pago.
         </p>
         <div className="mt-10">
           <CartView />

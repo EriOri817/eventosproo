@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { Sparkles } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { isDemoMode } from "@/lib/env";
 import { RegisterForm } from "@/components/auth/register-form";
@@ -17,7 +16,7 @@ export default async function RegisterPage() {
 
   return (
     <section className="py-10 sm:py-16">
-      <div className="page-shell grid overflow-hidden rounded-[2.5rem] border border-ink/10 bg-white shadow-xl lg:grid-cols-2">
+      <div className="page-shell grid overflow-hidden rounded-xl border border-ink/10 bg-paper lg:grid-cols-2">
         <div className="flex items-center justify-center p-6 sm:p-10">
           <div className="w-full max-w-md">
             <p className="eyebrow">Únete</p>
@@ -50,9 +49,8 @@ export default async function RegisterPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
           <div className="absolute bottom-8 right-8 max-w-xs text-right text-cream">
-            <Sparkles className="ml-auto h-7 w-7 text-lemon" />
-            <p className="mt-4 font-display text-3xl leading-tight font-semibold">
-              Cada detalle, en un solo lugar.
+            <p className="font-display text-3xl leading-tight">
+              Tu evento y tus documentos en un solo lugar.
             </p>
           </div>
         </div>

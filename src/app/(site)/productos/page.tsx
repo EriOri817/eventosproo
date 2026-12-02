@@ -14,8 +14,8 @@ export default function ProductosPage() {
     <CollectionPage
       kind="product"
       eyebrow="Productos"
-      title="Todo lo que tu evento necesita."
-      description="Mobiliario, estructuras, producción y efectos. Renta por pieza o por evento, con montaje y soporte técnico."
+      title="Productos y mobiliario"
+      description="Sillas, mesas, carpas, audio, iluminación y pantallas. Renta por pieza o por evento, con montaje y soporte técnico."
       image="https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1400&q=82"
       bullets={["Renta flexible", "Montaje disponible", "Equipo profesional", "Stock en tiempo real"]}
     />

@@ -167,7 +167,7 @@ export function QuoteWizard({
 
   if (sent) {
     return (
-      <div className="mx-auto max-w-2xl rounded-[2rem] border border-aqua/20 bg-white p-8 text-center shadow-xl sm:p-12">
+      <div className="mx-auto max-w-2xl rounded-xl border border-ink/10 bg-paper p-8 text-center sm:p-12">
         <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-aqua/10 text-aqua">
           <Check className="h-10 w-10" />
         </span>
@@ -210,7 +210,7 @@ export function QuoteWizard({
             <span className="grid h-6 w-6 place-items-center rounded-full bg-coral/10 text-coral">
               1
             </span>
-            Cuéntanos de tu evento
+            Datos del evento
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label>
@@ -283,7 +283,7 @@ export function QuoteWizard({
             <span className="grid h-6 w-6 place-items-center rounded-full bg-coral/10 text-coral">
               2
             </span>
-            Elige tu punto de partida
+            Elige un paquete
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {packages.map((item) => {
@@ -339,7 +339,7 @@ export function QuoteWizard({
             <span className="grid h-6 w-6 place-items-center rounded-full bg-coral/10 text-coral">
               3
             </span>
-            Súmale magia
+            Agrega extras
           </div>
           <p className="mt-2 text-xs text-muted">
             Selecciona extras. Los precios por persona se calculan con tus{" "}
@@ -385,7 +385,7 @@ export function QuoteWizard({
             <span className="grid h-6 w-6 place-items-center rounded-full bg-coral/10 text-coral">
               4
             </span>
-            Recibe tu propuesta
+            Datos de contacto
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label>
@@ -446,10 +446,8 @@ export function QuoteWizard({
       </div>
 
       <aside className="lg:sticky lg:top-28">
-        <div className="rounded-[2rem] border border-ink/10 bg-ink p-6 text-cream shadow-xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lemon">
-            Tu resumen
-          </p>
+        <div className="rounded-xl border border-ink/10 bg-ink p-6 text-cream">
+          <p className="text-sm text-lemon">Resumen</p>
           <h2 className="mt-2 font-display text-2xl font-semibold">
             {selectedPackage?.name ?? "Selecciona un paquete"}
           </h2>

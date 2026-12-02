@@ -43,7 +43,6 @@ export function CatalogExplorer({
     return result.sort((a, b) => {
       if (sort === "price-asc") return a.price - b.price;
       if (sort === "price-desc") return b.price - a.price;
-      if (sort === "rating") return (b.rating ?? 0) - (a.rating ?? 0);
       return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
     });
   }, [items, query, category, eventType, sort]);
@@ -94,7 +93,6 @@ export function CatalogExplorer({
             <option value="featured">Recomendados</option>
             <option value="price-asc">Menor precio</option>
             <option value="price-desc">Mayor precio</option>
-            <option value="rating">Mejor calificados</option>
           </select>
         </div>
       </div>
@@ -111,10 +109,10 @@ export function CatalogExplorer({
             type="button"
             onClick={() => setCategory(option)}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
+              "rounded-md border px-3.5 py-1.5 text-[13px] font-medium transition",
               category === option
                 ? "border-ink bg-ink text-cream"
-                : "border-ink/10 bg-white/70 text-ink/60 hover:border-ink/30 hover:text-ink",
+                : "border-ink/15 bg-paper text-muted hover:border-ink/35 hover:text-ink",
             )}
           >
             {option}
@@ -128,7 +126,7 @@ export function CatalogExplorer({
               setCategory("Todos");
               setEventType("todos");
             }}
-            className="inline-flex items-center gap-1 rounded-full border border-coral/20 bg-coral/5 px-3.5 py-1.5 text-xs font-bold text-coral"
+            className="inline-flex items-center gap-1 rounded-md border border-coral/20 px-3.5 py-1.5 text-[13px] font-medium text-coral"
           >
             <X className="h-3 w-3" />
             Limpiar
@@ -136,7 +134,7 @@ export function CatalogExplorer({
         ) : null}
       </div>
 
-      <div className="mt-6 flex items-center justify-between text-xs font-semibold text-muted">
+      <div className="mt-6 flex items-center justify-between text-[13px] font-medium text-muted">
         <p className="inline-flex items-center gap-2">
           <Filter className="h-3.5 w-3.5" />
           {filtered.length} opciones disponibles
@@ -151,8 +149,8 @@ export function CatalogExplorer({
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-3xl border border-dashed border-ink/20 bg-white/60 p-12 text-center">
-          <p className="font-display text-2xl font-semibold">
+        <div className="mt-8 rounded-xl border border-dashed border-ink/20 bg-paper p-12 text-center">
+          <p className="font-display text-2xl">
             No encontramos coincidencias
           </p>
           <p className="mt-2 text-sm text-muted">

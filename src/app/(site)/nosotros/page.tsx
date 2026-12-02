@@ -1,154 +1,138 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Heart, Sparkles, Star, Users } from "lucide-react";
-import { stats, staff } from "@/data/catalog";
-import { SectionHeading, Badge } from "@/components/ui/section-heading";
+import { ArrowRight } from "lucide-react";
+import { gallery } from "@/data/catalog";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Somos un equipo de producción y experiencias que convierte ideas en eventos inolvidables.",
+    "Equipo de producción de eventos privados y corporativos en Ciudad de México.",
 };
 
-const values = [
+const principles = [
   {
-    icon: <Heart className="h-5 w-5" />,
-    title: "Cuidamos los detalles",
-    text: "Lo pequeño es lo que hace que un evento se sienta distinto.",
+    title: "Un responsable por evento",
+    body: "Coordinación, proveedores y montaje se revisan con una sola persona de principio a fin.",
   },
   {
-    icon: <Users className="h-5 w-5" />,
-    title: "Trabajamos en equipo",
-    text: "Coordinación, proveedores y staff alineados con una sola visión.",
+    title: "Precios desglosados",
+    body: "Cada paquete muestra qué incluye y qué se puede agregar. El IVA y el anticipo se calculan antes de pagar.",
   },
   {
-    icon: <Sparkles className="h-5 w-5" />,
-    title: "Diseñamos experiencias",
-    text: "No llenamos un salón: creamos una historia que se recuerda.",
+    title: "Proveedores con respaldo",
+    body: "Trabajamos con mobiliario, cocina, audio y personal que ya conocemos y podemos confirmar para tu fecha.",
   },
   {
-    icon: <Star className="h-5 w-5" />,
-    title: "Cumplimos",
-    text: "Lo que prometemos en la cotización es lo que sucede el día del evento.",
+    title: "Seguimiento en Odoo",
+    body: "El pedido, el inventario y la factura quedan en el ERP para que no dependan de una conversación.",
   },
+];
+
+const process = [
+  ["01", "Diagnóstico", "Fecha, sede, invitados y presupuesto."],
+  ["02", "Propuesta", "Paquete, servicios y personal con precio."],
+  ["03", "Producción", "Montaje, coordinación y proveedores."],
+  ["04", "Cierre", "Factura, pagos y entrega de la sede."],
 ];
 
 export default function NosotrosPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-ink/10">
-        <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-coral/15 blur-3xl" />
-        <div className="page-shell grid gap-10 py-12 lg:grid-cols-2 lg:items-center lg:py-20">
+      <section className="border-b border-ink/10">
+        <div className="page-shell grid gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
           <div>
-            <Badge tone="coral">
-              <Sparkles className="h-3 w-3" />
-              Nosotros
-            </Badge>
-            <h1 className="display-title mt-4">
-              Hacemos que lo imaginado
-              <span className="gradient-text"> suceda.</span>
+            <p className="text-sm text-muted">
+              {siteConfig.coverage}
+            </p>
+            <h1 className="display-title mt-4 max-w-2xl">
+              Producción de eventos privados y corporativos.
             </h1>
             <p className="body-copy mt-4 max-w-xl">
-              EventosPro nació de una idea simple: un evento no se trata de
-              llenar un espacio, sino de crear un momento que la gente sienta.
-              Desde 2014 producimos bodas, XV años, eventos corporativos y
-              celebraciones con un equipo que cuida cada detalle.
+              EventosPro coordina paquetes, mobiliario, banquetes y personal para
+              bodas, XV años y eventos de empresa. Trabajamos con una lista
+              cerrada de proveedores y un pedido claro desde la cotización.
             </p>
-            <div className="mt-7 grid grid-cols-2 gap-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="rounded-2xl bg-white/70 p-4">
-                  <p className="font-display text-3xl font-semibold tracking-[-0.04em]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.13em] text-muted">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/cotizador" className="btn-primary">
+                Cotizar evento
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/contacto" className="btn-secondary">
+                Hablar con el equipo
+              </Link>
             </div>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border-4 border-white shadow-xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink/5">
             <Image
-              src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=82"
-              alt="Equipo de EventosPro produciendo un evento"
+              src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=82"
+              alt="Montaje de un evento corporativo"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 rounded-2xl bg-cream/95 p-4">
-              <p className="font-display text-xl font-semibold">
-                “El mejor evento es el que se disfruta, no el que se sufre.”
-              </p>
-              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                Nuestra filosofía
-              </p>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="section-space">
-        <div className="page-shell">
-          <SectionHeading
-            eyebrow="Lo que nos mueve"
-            title="Cuatro cosas que no negociamos."
-            align="center"
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((value) => (
-              <div key={value.title} className="card p-5">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-coral/10 text-coral">
-                  {value.icon}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-semibold">
-                  {value.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{value.text}</p>
+      <section className="border-b border-ink/10 py-16 lg:py-24">
+        <div className="page-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="eyebrow">Cómo trabajamos</p>
+            <h2 className="display-title mt-2">Un evento, un responsable.</h2>
+          </div>
+          <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            {principles.map((principle) => (
+              <div key={principle.title} className="border-t border-ink/15 pt-4">
+                <h3 className="text-base font-medium">{principle.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  {principle.body}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-space bg-[#fffdf9]">
-        <div className="page-shell">
-          <SectionHeading
-            eyebrow="Nuestro equipo"
-            title="Detrás de cada evento hay personas."
-            description="Coordinación, gastronomía, producción, contenido y servicio. Un equipo multidisciplinario que se involucra."
-          />
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {staff.slice(0, 8).map((member) => (
-              <Link
-                key={member.sku}
-                href={`/catalogo/${member.slug}`}
-                className="group relative aspect-[4/5] overflow-hidden rounded-2xl"
+      <section className="border-b border-ink/10 py-16 lg:py-24">
+        <div className="page-shell grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div>
+            <p className="eyebrow">Proceso</p>
+            <h2 className="display-title mt-2">De la fecha a la entrega.</h2>
+            <div className="mt-8 border-t border-ink/10">
+              {process.map(([number, title, body]) => (
+                <div
+                  key={number}
+                  className="grid grid-cols-[48px_1fr] gap-4 border-b border-ink/10 py-5"
+                >
+                  <span className="font-display text-2xl text-coral">
+                    {number}
+                  </span>
+                  <div>
+                    <h3 className="text-base font-medium">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-muted">{body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {gallery.slice(1, 5).map((image) => (
+              <div
+                key={image.src}
+                className="relative aspect-square overflow-hidden rounded-lg bg-ink/5"
               >
                 <Image
-                  src={member.image}
-                  alt={member.name}
+                  src={image.src}
+                  alt={image.alt}
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-3 text-cream">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-lemon">
-                    {member.role}
-                  </p>
-                  <p className="mt-0.5 text-sm font-bold">{member.name}</p>
-                </div>
-              </Link>
+              </div>
             ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link href="/personal" className="btn-secondary">
-              Conocer al equipo
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>

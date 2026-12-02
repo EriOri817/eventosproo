@@ -28,7 +28,7 @@ export default function FaqPage() {
             <div className="card p-6">
               <MessageCircle className="h-8 w-8 text-coral" />
               <h2 className="mt-3 font-display text-2xl font-semibold">
-                ¿Seguimos hablando?
+                ¿Tienes otra pregunta?
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted">
                 Un asesor real puede ayudarte a aterrizar tu idea.

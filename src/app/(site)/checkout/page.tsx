@@ -26,10 +26,10 @@ export default async function CheckoutPage() {
           <ChevronRight className="h-3 w-3" />
           <span className="text-ink">Checkout</span>
         </div>
-        <h1 className="display-title">El último paso para hacerlo realidad.</h1>
+        <h1 className="display-title">Checkout</h1>
         <p className="body-copy mt-3 max-w-2xl">
-          Completa tus datos y elige cómo pagar. La reserva se confirma al recibir
-          el pago.
+          Completa tus datos y elige cómo pagar. La reserva se confirma al
+          recibir el pago.
         </p>
         <div className="mt-10">
           <CheckoutForm

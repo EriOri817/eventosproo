@@ -49,7 +49,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="rounded-3xl border border-aqua/20 bg-aqua/5 p-8 text-center">
+      <div className="rounded-xl border border-ink/10 bg-paper p-8 text-center">
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-aqua">
           <Check className="h-8 w-8" />
         </span>
@@ -137,7 +137,7 @@ export function ContactForm() {
           />
         </label>
         <label className="sm:col-span-2">
-          <span className="label">Cuéntanos tu idea *</span>
+          <span className="label">Cuéntanos del evento *</span>
           <textarea
             className="input min-h-32 resize-y"
             value={form.message}

@@ -22,7 +22,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <h2 className="mt-3 font-display text-3xl leading-[1.02] font-semibold tracking-[-0.045em] text-ink sm:text-4xl lg:text-5xl">
+      <h2 className="mt-3 font-display text-3xl leading-[1.02] font-normal tracking-[-0.02em] text-ink sm:text-4xl lg:text-[3rem]">
         {title}
       </h2>
       {description ? (
@@ -67,7 +67,7 @@ export function Stat({
 }) {
   return (
     <div className={className}>
-      <p className="font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+      <p className="font-display text-3xl tracking-[-0.02em] text-ink sm:text-4xl">
         {value}
       </p>
       <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">

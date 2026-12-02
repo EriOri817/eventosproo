@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Sparkles } from "lucide-react";
 import { eventTypes } from "@/data/catalog";
 import { getCatalogItems } from "@/lib/odoo/repository";
 import { QuoteWizard } from "@/components/site/quote-wizard";
-import { Badge } from "@/components/ui/section-heading";
 
 export const metadata: Metadata = {
   title: "Cotiza tu evento",
@@ -42,18 +40,13 @@ export default async function CotizadorPage({
       <section className="relative overflow-hidden border-b border-ink/10">
         <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-coral/15 blur-3xl" />
         <div className="page-shell py-12 lg:py-16">
-          <Badge tone="coral">
-            <Sparkles className="h-3 w-3" />
-            Cotizador inteligente
-          </Badge>
-          <h1 className="display-title mt-4 max-w-4xl">
-            Cuéntanos tu idea.
-            <span className="gradient-text"> Nosotros hacemos los números.</span>
-          </h1>
+          <p className="text-sm text-muted">
+            Precios antes de IVA · Anticipo 50 % · Pago con Stripe
+          </p>
+          <h1 className="display-title mt-4 max-w-3xl">Cotiza tu evento</h1>
           <p className="body-copy mt-4 max-w-2xl">
-            Arma una propuesta en minutos: elige paquete, extras y fecha. Te
-            enviamos una cotización detallada o puedes llevarla directo al
-            carrito.
+            Elige fecha, paquete y extras. Te enviamos una propuesta con
+            disponibilidad y precio, o puedes llevarla directo al carrito.
           </p>
         </div>
       </section>

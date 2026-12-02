@@ -17,8 +17,8 @@ export default function GaleriaPage() {
         <div className="page-shell py-12 lg:py-16">
           <SectionHeading
             eyebrow="Galería"
-            title="Momentos que hablan por nosotros."
-            description="Luz, color, personas y detalles. Una pequeña muestra de lo que pasa cuando todo se coordina con intención."
+            title="Galería de eventos"
+            description="Bodas, XV años y eventos corporativos producidos en Ciudad de México."
           />
         </div>
       </section>

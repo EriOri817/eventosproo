@@ -8,7 +8,7 @@ export default function SiteLoading() {
           {Array.from({ length: 6 }).map((_, index) => (
             <div
               key={index}
-              className="h-80 animate-pulse rounded-3xl bg-ink/5"
+              className="h-80 animate-pulse rounded-xl bg-ink/5"
             />
           ))}
         </div>

@@ -14,8 +14,8 @@ export default function PersonalPage() {
     <CollectionPage
       kind="staff"
       eyebrow="Personal"
-      title="Las personas correctas, en el momento correcto."
-      description="Contrata por hora al equipo que tu evento necesita. Perfiles con experiencia, uniforme y coordinación incluida."
+      title="Personal para eventos"
+      description="Meseros, bartenders, chefs, fotógrafos y coordinadores. Contrata por hora al equipo que tu evento necesita."
       image="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=1400&q=82"
       bullets={["Por hora", "Perfiles verificados", "Uniforme incluido", "Coordinación"]}
     />

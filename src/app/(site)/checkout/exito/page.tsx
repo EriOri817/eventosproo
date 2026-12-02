@@ -62,7 +62,7 @@ export default async function CheckoutSuccessPage({
       {paid ? <ClearCartOnSuccess /> : null}
       <div className="page-shell">
         <div className="mx-auto max-w-3xl">
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-ink/10 bg-white p-6 text-center shadow-xl sm:p-10">
+          <div className="relative overflow-hidden rounded-xl border border-ink/10 bg-paper p-6 text-center sm:p-10">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lemon/30 blur-2xl" />
             <span
               className={`mx-auto grid h-20 w-20 place-items-center rounded-full ${

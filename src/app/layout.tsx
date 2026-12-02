@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-instrument-serif",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-instrument-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -63,7 +63,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-MX" className={`${bricolage.variable} ${jakarta.variable}`}>
+    <html
+      lang="es-MX"
+      className={`${instrumentSerif.variable} ${instrumentSans.variable}`}
+    >
       <body>
         <Providers>{children}</Providers>
       </body>

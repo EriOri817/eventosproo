@@ -10,14 +10,11 @@ import {
   Clock3,
   MapPin,
   ShieldCheck,
-  Sparkles,
-  Star,
   Users,
 } from "lucide-react";
 import { getRelatedItems } from "@/data/catalog";
 import { getCatalogItems } from "@/lib/odoo/repository";
-import { formatCurrency, itemHref } from "@/lib/utils";
-import { Badge } from "@/components/ui/section-heading";
+import { formatCurrency } from "@/lib/utils";
 import { ItemPurchasePanel } from "@/components/site/item-purchase-panel";
 import { CatalogCard } from "@/components/site/catalog-card";
 
@@ -60,7 +57,7 @@ export default async function CatalogItemPage({
 
   return (
     <>
-      <div className="border-b border-ink/10 bg-white/50">
+      <div className="border-b border-ink/10">
         <div className="page-shell flex items-center gap-1.5 overflow-x-auto py-3 text-xs font-semibold text-muted">
           <Link href="/" className="hover:text-ink">
             Inicio
@@ -88,7 +85,7 @@ export default async function CatalogItemPage({
       <section className="section-space">
         <div className="page-shell grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white shadow-xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-ink/10 bg-ink/5">
               <Image
                 src={item.image}
                 alt={item.name}
@@ -97,15 +94,6 @@ export default async function CatalogItemPage({
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 className="object-cover"
               />
-              <div className="absolute left-4 top-4 flex gap-2">
-                <Badge tone="coral">{kindLabel}</Badge>
-                {item.featured ? (
-                  <Badge tone="lemon">
-                    <Sparkles className="h-3 w-3" />
-                    Favorito
-                  </Badge>
-                ) : null}
-              </div>
             </div>
 
             {item.gallery?.length ? (
@@ -113,7 +101,7 @@ export default async function CatalogItemPage({
                 {item.gallery.slice(0, 3).map((image) => (
                   <div
                     key={image}
-                    className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink/10 bg-ink/5"
+                    className="relative aspect-[4/3] overflow-hidden rounded-lg border border-ink/10 bg-ink/5"
                   >
                     <Image
                       src={image}
@@ -129,28 +117,20 @@ export default async function CatalogItemPage({
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-magenta">
-              {item.category}
-            </p>
+            <p className="text-sm text-muted">{item.category}</p>
             <h1 className="display-title mt-2">{item.name}</h1>
             <p className="body-copy mt-4">{item.shortDescription}</p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-ink/60">
-              {item.rating ? (
-                <span className="inline-flex items-center gap-1">
-                  <Star className="h-4 w-4 fill-tangerine text-tangerine" />
-                  {item.rating.toFixed(1)} ({item.reviews} reseñas)
-                </span>
-              ) : null}
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted">
               {item.duration ? (
-                <span className="inline-flex items-center gap-1">
-                  <Clock3 className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock3 className="h-4 w-4" />
                   {item.duration}
                 </span>
               ) : null}
               {item.minGuests ? (
-                <span className="inline-flex items-center gap-1">
-                  <Users className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="h-4 w-4" />
                   Desde {item.minGuests} invitados
                 </span>
               ) : null}
@@ -160,20 +140,20 @@ export default async function CatalogItemPage({
               <ItemPurchasePanel item={item} />
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 text-[11px] font-semibold text-ink/60">
-              <span className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2">
+            <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-muted">
+              <span className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-aqua" />
-                Pago seguro con Stripe
+                Pago con Stripe
               </span>
-              <span className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2">
+              <span className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-coral" />
                 Cobertura CDMX y EDOMEX
               </span>
-              <span className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2">
+              <span className="flex items-center gap-2">
                 <CalendarDays className="h-4 w-4 text-tangerine" />
                 Sujeto a disponibilidad
               </span>
-              <span className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2">
+              <span className="flex items-center gap-2">
                 <Check className="h-4 w-4 text-aqua" />
                 Coordinación incluida
               </span>
@@ -182,29 +162,25 @@ export default async function CatalogItemPage({
         </div>
       </section>
 
-      <section className="border-y border-ink/10 bg-white/55">
+      <section className="border-y border-ink/10 bg-paper">
         <div className="page-shell grid gap-10 py-14 lg:grid-cols-[1fr_0.9fr]">
           <div>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.04em]">
-              Sobre esta experiencia
+            <h2 className="font-display text-3xl leading-tight">
+              Sobre esta opción
             </h2>
-            <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+            <p className="mt-4 text-base leading-7 text-muted">
               {item.description}
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {item.tags.map((tag) => (
-                <Badge key={tag}>{tag}</Badge>
-              ))}
-            </div>
+            <p className="mt-6 text-sm text-muted">{item.tags.join(" · ")}</p>
             {item.eventTypes.length ? (
               <div className="mt-8">
-                <p className="label">Ideal para</p>
-                <div className="flex flex-wrap gap-2">
+                <p className="text-sm text-muted">Ideal para</p>
+                <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {item.eventTypes.map((event) => (
                     <Link
                       key={event}
                       href={`/cotizador?type=${event}`}
-                      className="rounded-full border border-ink/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink/65 transition hover:border-coral hover:text-coral"
+                      className="underline decoration-ink/20 underline-offset-4 hover:decoration-ink"
                     >
                       {event === "xv"
                         ? "XV Años"
@@ -213,35 +189,32 @@ export default async function CatalogItemPage({
                           : event.charAt(0).toUpperCase() + event.slice(1)}
                     </Link>
                   ))}
-                </div>
+                </p>
               </div>
             ) : null}
           </div>
 
           <div className="card p-6">
-            <h3 className="font-display text-2xl font-semibold">
+            <h3 className="font-display text-2xl">
               {item.kind === "staff" ? "Perfil profesional" : "Qué incluye"}
             </h3>
             {item.kind === "staff" ? (
-              <div className="mt-4 space-y-3 text-sm text-ink/70">
+              <div className="mt-4 space-y-3 text-sm text-muted">
                 <p>
-                  <strong className="text-ink">Rol:</strong> {item.role}
+                  <span className="text-ink">Rol:</span> {item.role}
                 </p>
                 <p>
-                  <strong className="text-ink">Experiencia:</strong>{" "}
+                  <span className="text-ink">Experiencia:</span>{" "}
                   {item.experience}
                 </p>
                 <p>
-                  <strong className="text-ink">Idiomas:</strong>{" "}
+                  <span className="text-ink">Idiomas:</span>{" "}
                   {item.languages?.join(", ")}
                 </p>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {item.skills?.map((skill) => (
-                    <Badge key={skill} tone="aqua">
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
+                <p>
+                  <span className="text-ink">Habilidades:</span>{" "}
+                  {item.skills?.join(", ")}
+                </p>
               </div>
             ) : (
               <ul className="mt-4 space-y-2.5">
@@ -253,28 +226,24 @@ export default async function CatalogItemPage({
                 ]).map((include) => (
                   <li
                     key={include}
-                    className="flex items-start gap-2 text-sm leading-6 text-ink/70"
+                    className="flex items-start gap-2 text-sm leading-6 text-muted"
                   >
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-aqua/10 text-aqua">
-                      <Check className="h-3 w-3" />
-                    </span>
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-aqua" />
                     {include}
                   </li>
                 ))}
               </ul>
             )}
-            <div className="mt-6 rounded-2xl bg-cream p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">
-                Precio
-              </p>
-              <p className="mt-1 font-display text-3xl font-semibold">
+            <div className="mt-6 rounded-lg bg-cream p-4">
+              <p className="text-sm text-muted">Precio</p>
+              <p className="mt-1 font-display text-3xl leading-tight">
                 {formatCurrency(item.price)}
-                <span className="ml-1 font-sans text-xs font-semibold text-muted">
+                <span className="ml-1 font-sans text-xs text-muted">
                   {item.unitLabel}
                 </span>
               </p>
-              <p className="mt-1 text-[11px] text-muted">
-                + IVA 16%. Anticipo del 50% para reservar.
+              <p className="mt-1 text-xs text-muted">
+                + IVA 16 %. Anticipo del 50 % para reservar.
               </p>
             </div>
           </div>
@@ -285,14 +254,14 @@ export default async function CatalogItemPage({
         <section className="section-space">
           <div className="page-shell">
             <div className="flex items-end justify-between gap-4">
-              <h2 className="font-display text-3xl font-semibold tracking-[-0.04em]">
-                También te puede gustar
+              <h2 className="font-display text-3xl leading-tight">
+                Otras opciones
               </h2>
               <Link
                 href="/cotizador"
-                className="hidden items-center gap-1 text-sm font-bold text-coral sm:flex"
+                className="hidden items-center gap-1 text-sm font-medium underline decoration-ink/20 underline-offset-4 hover:decoration-ink sm:flex"
               >
-                Cotizar mi evento
+                Cotizar evento
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -300,11 +269,6 @@ export default async function CatalogItemPage({
               {related.map((relatedItem) => (
                 <CatalogCard key={relatedItem.sku} item={relatedItem} compact />
               ))}
-            </div>
-            <div className="mt-6 sm:hidden">
-              <Link href={itemHref(item)} className="btn-secondary w-full">
-                Volver al detalle
-              </Link>
             </div>
           </div>
         </section>

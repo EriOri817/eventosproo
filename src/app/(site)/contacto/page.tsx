@@ -6,11 +6,9 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ContactForm } from "@/components/site/contact-form";
-import { Badge } from "@/components/ui/section-heading";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -24,17 +22,13 @@ export default function ContactoPage() {
         <div className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-aqua/15 blur-3xl" />
         <div className="page-shell grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:py-16">
           <div>
-            <Badge tone="coral">
-              <Sparkles className="h-3 w-3" />
-              Hablemos
-            </Badge>
-            <h1 className="display-title mt-4">
-              Tu idea merece
-              <span className="gradient-text"> una buena conversación.</span>
-            </h1>
+            <p className="text-sm text-muted">
+              {siteConfig.coverage}
+            </p>
+            <h1 className="display-title mt-4">Hablemos de tu evento.</h1>
             <p className="body-copy mt-4 max-w-xl">
-              Cuéntanos fecha, lugar y lo que imaginas. Te respondemos con
-              opciones, disponibilidad y una propuesta clara.
+              Cuéntanos fecha, lugar e invitados. Te respondemos con
+              disponibilidad, precio y los siguientes pasos.
             </p>
             <div className="mt-7 grid gap-3 text-sm text-ink/70 sm:grid-cols-2">
               <a
@@ -70,7 +64,7 @@ export default function ContactoPage() {
               WhatsApp directo
             </a>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white shadow-xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-ink/10">
             <Image
               src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=82"
               alt="Equipo de EventosPro en un evento"
@@ -80,12 +74,10 @@ export default function ContactoPage() {
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent" />
-            <div className="absolute bottom-5 left-5 rounded-2xl bg-cream/95 px-4 py-3">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                Tiempo de respuesta
-              </p>
-              <p className="font-display text-xl font-semibold">
-                Menos de 24 horas
+            <div className="absolute bottom-5 left-5 rounded-lg border border-ink/10 bg-paper px-4 py-3">
+              <p className="text-xs text-muted">Cobertura</p>
+              <p className="font-display text-xl">
+                CDMX y Estado de México
               </p>
             </div>
           </div>

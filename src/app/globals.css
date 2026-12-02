@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #24102f;
-  --color-plum: #3b1450;
-  --color-cream: #fff8f0;
+  --color-ink: #261f1b;
+  --color-plum: #3a302a;
+  --color-cream: #fbf7f1;
   --color-paper: #fffdf9;
-  --color-coral: #ff5a5f;
-  --color-tangerine: #ff9f1c;
-  --color-aqua: #00b8a9;
-  --color-lemon: #ffd166;
-  --color-magenta: #d81b60;
-  --color-muted: #7a6b7f;
-  --color-line: #eadfe4;
+  --color-coral: #c94b3b;
+  --color-tangerine: #b8733f;
+  --color-aqua: #45695f;
+  --color-lemon: #e7c79c;
+  --color-magenta: #9b3b32;
+  --color-muted: #6b5f56;
+  --color-line: #e5dacd;
 
-  --font-display: var(--font-bricolage), "Trebuchet MS", sans-serif;
-  --font-sans: var(--font-jakarta), "Segoe UI", sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
 
-  --radius-4xl: 2rem;
-  --radius-5xl: 2.75rem;
+  --radius-4xl: 1.5rem;
+  --radius-5xl: 2rem;
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out infinite;
@@ -78,23 +78,21 @@
   }
 
   body {
-    background:
-      radial-gradient(circle at 8% 4%, rgba(255, 209, 102, 0.22), transparent 25rem),
-      radial-gradient(circle at 92% 10%, rgba(255, 90, 95, 0.12), transparent 28rem),
-      var(--color-cream);
+    background: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-lemon);
-    color: var(--color-ink);
+    background: var(--color-coral);
+    color: var(--color-cream);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-aqua);
+    outline: 3px solid var(--color-coral);
     outline-offset: 3px;
   }
 
@@ -103,7 +101,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
   input,
@@ -120,19 +119,19 @@
   }
 
   .section-space {
-    @apply py-16 sm:py-20 lg:py-24;
+    @apply py-20 sm:py-24 lg:py-28;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-magenta;
+    @apply inline-flex items-center gap-2 text-sm font-medium text-muted;
   }
 
   .display-title {
-    @apply font-display text-4xl leading-[0.98] font-semibold tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl;
+    @apply font-display text-4xl leading-[1.02] font-normal tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.5rem];
   }
 
   .display-title-xl {
-    @apply font-display text-5xl leading-[0.92] font-semibold tracking-[-0.055em] text-ink sm:text-7xl lg:text-[5.8rem];
+    @apply font-display text-5xl leading-[0.98] font-normal tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.5rem];
   }
 
   .body-copy {
@@ -140,59 +139,59 @@
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 bg-ink text-cream shadow-[0_10px_30px_rgba(36,16,47,0.22)] hover:-translate-y-0.5 hover:bg-plum;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 bg-coral text-cream hover:-translate-y-0.5 hover:bg-[#b53f31] active:translate-y-0;
   }
 
   .btn-coral {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 bg-coral text-white shadow-[0_10px_30px_rgba(255,90,95,0.3)] hover:-translate-y-0.5 hover:bg-[#f04d52];
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 bg-coral text-cream hover:-translate-y-0.5 hover:bg-[#b53f31] active:translate-y-0;
   }
 
   .btn-secondary {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 border border-ink/15 bg-white/70 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-ink/35 hover:bg-white;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-ink/20 px-6 text-[15px] font-medium text-ink transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-0.5 hover:border-ink/45 hover:bg-paper active:translate-y-0;
   }
 
   .btn-ghost {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 text-ink hover:bg-ink/5;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-medium text-ink transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-ink/5;
   }
 
   .btn-small {
-    @apply rounded-full px-3.5 py-2 text-xs;
+    @apply h-9 px-4 text-[13px];
   }
 
   .card {
-    @apply rounded-3xl border border-ink/10 bg-paper shadow-[0_18px_50px_rgba(36,16,47,0.07)];
+    @apply rounded-xl border border-ink/10 bg-paper;
   }
 
   .card-hover {
-    @apply rounded-3xl border border-ink/10 bg-paper shadow-[0_18px_50px_rgba(36,16,47,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(36,16,47,0.13)];
+    @apply rounded-xl border border-ink/10 bg-paper transition duration-300 hover:-translate-y-0.5 hover:border-ink/25;
   }
 
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/75 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/70;
+    @apply inline-flex items-center gap-1.5 text-xs font-medium text-muted;
   }
 
   .badge-coral {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] border-coral/20 bg-coral/10 text-coral;
+    @apply inline-flex items-center gap-1.5 text-xs font-medium text-coral;
   }
 
   .badge-aqua {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] border-aqua/25 bg-aqua/10 text-[#00776e];
+    @apply inline-flex items-center gap-1.5 text-xs font-medium text-aqua;
   }
 
   .badge-lemon {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] border-lemon/50 bg-lemon/35 text-ink;
+    @apply inline-flex items-center gap-1.5 text-xs font-medium text-tangerine;
   }
 
   .input {
-    @apply w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink shadow-sm outline-none transition placeholder:text-muted/60 focus:border-aqua focus:ring-4 focus:ring-aqua/10;
+    @apply w-full rounded-lg border border-ink/15 bg-paper px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-coral focus:ring-4 focus:ring-coral/10;
   }
 
   .label {
-    @apply mb-1.5 block text-xs font-bold uppercase tracking-[0.12em] text-ink/65;
+    @apply mb-1.5 block text-[13px] font-medium text-ink/65;
   }
 
   .field-error {
@@ -200,7 +199,7 @@
   }
 
   .section-line {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-ink/15 to-transparent;
+    @apply h-px w-full bg-ink/10;
   }
 
   .noise {
@@ -208,18 +207,17 @@
   }
 
   .gradient-text {
-    background: linear-gradient(100deg, var(--color-coral), var(--color-magenta) 45%, var(--color-tangerine));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-coral);
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
 
   .admin-shell {
-    @apply min-h-screen bg-[#f6f1ec];
+    @apply min-h-screen bg-cream;
   }
 
   .admin-card {
-    @apply rounded-2xl border border-ink/10 bg-white p-5 shadow-[0_8px_30px_rgba(36,16,47,0.05)];
+    @apply rounded-xl border border-ink/10 bg-paper p-5;
   }
 
   .admin-table {
@@ -236,6 +234,30 @@
 
   .status-dot {
     @apply inline-block h-2 w-2 rounded-full;
+  }
+
+  .home-gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home-gallery > * {
+    height: 220px;
+  }
+
+  .home-gallery > *:first-child {
+    height: 260px;
+  }
+
+  @media (min-width: 768px) {
+    .home-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-gallery > *:first-child {
+      grid-column: 1 / -1;
+    }
   }
 }
 
