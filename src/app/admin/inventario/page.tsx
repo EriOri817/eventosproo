@@ -59,6 +59,13 @@ export default async function AdminInventoryPage() {
             Sincronizado con Odoo
           </span>
         </div>
+        {!inventory.length ? (
+          <div className="mx-5 mt-5 rounded-xl border border-lemon/50 bg-lemon/20 px-4 py-3 text-[11px] leading-5 text-ink/70">
+            No hay datos de inventario. Si usas Odoo, instala el módulo
+            <strong> Inventario</strong> y vuelve a ejecutar{" "}
+            <code>npm run odoo:seed</code> para cargar el stock inicial.
+          </div>
+        ) : null}
         <div className="overflow-x-auto">
           <table className="admin-table">
             <thead>

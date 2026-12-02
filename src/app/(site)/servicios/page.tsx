@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { CollectionPage } from "@/components/site/collection-page";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Servicios para eventos",
   description:

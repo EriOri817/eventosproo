@@ -86,6 +86,25 @@ export async function clearSession() {
 export async function loginUser(email: string, password: string) {
   const normalizedEmail = email.trim().toLowerCase();
 
+  // En desarrollo permitimos las cuentas demo aunque Odoo esté configurado.
+  // En producción (NODE_ENV=production) esto se desactiva.
+  const allowLocalDemo =
+    process.env.NODE_ENV !== "production" &&
+    process.env.ALLOW_DEMO_ACCOUNTS !== "false";
+  if (allowLocalDemo) {
+    const demo = findDemoUser(normalizedEmail);
+    if (demo && demo.password === password) {
+      return {
+        odooUid: demo.odooUid,
+        partnerId: demo.partnerId,
+        email: demo.email,
+        name: demo.name,
+        role: demo.role,
+        demo: true,
+      };
+    }
+  }
+
   if (hasOdoo()) {
     const profile = await authenticateOdoo(normalizedEmail, password);
     const admin = await isOdooAdmin(profile.uid, normalizedEmail);

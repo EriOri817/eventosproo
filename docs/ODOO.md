@@ -61,9 +61,23 @@ Verifica:
 - IVA 16 %
 - grupo Portal
 
-### 5. SKUs
+### 5. Sembrar catálogo (recomendado)
 
-Crea los productos en Odoo con `default_code` igual al SKU del sitio:
+```powershell
+npm.cmd run odoo:seed
+```
+
+El script crea:
+
+- Categoría raíz `EventosPro` y subcategorías Paquetes, Productos, Servicios y Personal.
+- 38 productos/servicios con `default_code`, precio, IVA 16 % y descripción.
+- Stock inicial si el módulo Inventario está instalado.
+
+Si el módulo **Inventario** no está instalado, el seed omite el stock y lo advierte. El catálogo y las ventas siguen funcionando.
+
+### 6. SKUs manuales
+
+También puedes crear los productos en Odoo con `default_code` igual al SKU del sitio:
 
 - Paquetes: `PKG-ESENCIAL`, `PKG-FIESTA`, `PKG-BODA`, `PKG-XV`, `PKG-CORPORATIVO`.
 - Productos: `PRD-SILLAS`, `PRD-MESAS`, `PRD-CARPA`, etc.
@@ -72,13 +86,13 @@ Crea los productos en Odoo con `default_code` igual al SKU del sitio:
 
 La lista completa está en `src/data/catalog.ts`. Si falta un SKU, el checkout devuelve un error claro con los SKUs faltantes.
 
-### 6. Impuesto y cuentas
+### 7. Impuesto y cuentas
 
 - Crea el impuesto **IVA 16 %** de venta. El sitio lo busca automáticamente o usa `ODOO_IVA_TAX_ID`.
 - Configura una cuenta bancaria/diario para registrar pagos.
 - El sitio crea facturas en borrador y las publica; si la configuración contable no lo permite, el pedido sigue y se registra la nota.
 
-### 7. Portal de clientes
+### 8. Portal de clientes
 
 El registro crea:
 
@@ -150,6 +164,30 @@ El HMAC se calcula con `ODOO_WEBHOOK_SECRET` sobre el cuerpo crudo. El endpoint 
 - Producción: Odoo Online ya está publicado por HTTPS (443).
 - Vercel no abre puertos entrantes; llama a Odoo por HTTPS saliente.
 - Odoo autoalojado: usa un proxy inverso HTTPS; no expongas 8069/8072 directamente a Internet.
+
+## Compatibilidad con Odoo 20
+
+La instancia de prueba es **Odoo 20.0+e**. Se implementaron fallbacks para los cambios de API:
+
+| Cambio Odoo 20 | Adaptación |
+|---|---|
+| `create(vals)` → `create(vals_list)` | El cliente reintenta con `vals_list` y extrae el primer ID |
+| `sale.order.line.tax_id` → `tax_ids` | Reintento automático al crear el pedido |
+| `account.payment.ref` → `payment_reference` | Se usa `payment_reference` |
+| `payment_date` → `date` | Se usa `date` |
+| `res.users.groups_id` → `group_ids` | `isOdooAdmin` intenta `group_ids` y luego `groups_id` |
+| Portal user con `notification_type` | Se omite; Odoo 20 solo permite inbox a usuarios internos |
+| `res.partner.company_type` | Se usa solo `is_company` |
+
+## Inventario
+
+El módulo **Inventario** no está instalado en la instancia actual. Por eso:
+
+- `npm run odoo:seed` no aplica stock.
+- `/admin/inventario` aparece vacío.
+- Las ventas, facturas, CRM y portal sí funcionan.
+
+Para habilitarlo: Apps → Inventario → Instalar. Después vuelve a ejecutar `npm run odoo:seed` para aplicar stock inicial.
 
 ## Errores comunes
 

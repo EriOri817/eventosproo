@@ -221,13 +221,34 @@ export async function odooRead<T = Record<string, unknown>>(
   )) as T[];
 }
 
+function extractCreateId(result: unknown): number {
+  if (typeof result === "number") return result;
+  if (Array.isArray(result) && typeof result[0] === "number") return result[0];
+  throw new OdooError("Odoo no devolvió un ID al crear el registro.");
+}
+
 export async function odooCreate(model: string, vals: OdooParams) {
-  return (await callOdoo(
-    model,
-    "create",
-    { vals },
-    { args: [vals] },
-  )) as number;
+  try {
+    const result = await callOdoo(
+      model,
+      "create",
+      { vals },
+      { args: [vals] },
+    );
+    return extractCreateId(result);
+  } catch (error) {
+    // Odoo 20 cambió create(vals) por create(vals_list); JSON-2 lo refleja.
+    if (error instanceof OdooError && /vals_list/i.test(error.message)) {
+      const result = await callOdoo(
+        model,
+        "create",
+        { vals_list: [vals] },
+        { args: [[vals]] },
+      );
+      return extractCreateId(result);
+    }
+    throw error;
+  }
 }
 
 export async function odooWrite(
@@ -355,21 +376,46 @@ export async function getOdooHealth() {
 
 export async function isOdooAdmin(uid: number, email: string) {
   if (getAdminEmails().includes(email.toLowerCase())) return true;
+
+  let groupIds: number[] = [];
   try {
-    const [user] = await odooRead<{ groups_id?: [number, string][] }>(
+    const [user] = await odooRead<{ group_ids?: number[] }>(
       "res.users",
       [uid],
-      ["groups_id"],
+      ["group_ids"],
     );
-    const groupNames = (user?.groups_id ?? []).map(([, name]) => name.toLowerCase());
-    return groupNames.some(
-      (name) =>
+    groupIds = user?.group_ids ?? [];
+  } catch {
+    try {
+      const [user] = await odooRead<{ groups_id?: [number, string][] }>(
+        "res.users",
+        [uid],
+        ["groups_id"],
+      );
+      groupIds = (user?.groups_id ?? []).map(([id]) => id);
+    } catch {
+      return false;
+    }
+  }
+
+  if (!groupIds.length) return false;
+  try {
+    const groups = await odooSearchRead<{ name: string }>(
+      "res.groups",
+      [["id", "in", groupIds]],
+      ["name"],
+      { limit: 100 },
+    );
+    return groups.some((group) => {
+      const name = group.name.toLowerCase();
+      return (
         name.includes("settings") ||
         name.includes("administrador") ||
         name.includes("administrator") ||
         name.includes("sales manager") ||
-        name.includes("gerente de ventas"),
-    );
+        name.includes("gerente de ventas")
+      );
+    });
   } catch {
     return false;
   }
@@ -439,7 +485,6 @@ export async function createOdooPortalUser(input: {
     login: input.email,
     password: input.password,
     partner_id: partnerId,
-    notification_type: "inbox",
   };
   if (portalGroupId) {
     vals.groups_id = [[6, 0, [portalGroupId]]];

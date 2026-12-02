@@ -77,6 +77,8 @@ El modo demo se activa automáticamente cuando no hay `ODOO_URL`, `ODOO_DB` y `O
 
 > Los pedidos demo viven en memoria del servidor. Al reiniciar se pierden. En producción los datos transaccionales viven en Odoo.
 
+Con Odoo configurado, las cuentas demo se permiten **solo en desarrollo** (`NODE_ENV !== production`) para facilitar la revisión. En producción debes usar usuarios reales de Odoo. El administrador se reconoce por `ADMIN_EMAILS` y grupos de Odoo.
+
 ---
 
 ## Variables de entorno
@@ -153,9 +155,29 @@ npm.cmd run odoo:check
 
 El script lee `.env.local`, muestra la versión de Odoo, autentica, cuenta productos vendibles, busca IVA 16 % y el grupo Portal. Nunca imprime la API key completa.
 
+### Sembrar el catálogo
+
+```powershell
+npm.cmd run odoo:seed
+```
+
+Crea/actualiza las categorías, los 38 productos, paquetes, servicios y perfiles de personal con sus SKU, precios, IVA y descripciones. Es idempotente: puedes correrlo varias veces.
+
 ### SKUs
 
-El catálogo del sitio usa SKUs como `PKG-BODA`, `PRD-CARPAS`, `SRV-DJ`, `STF-MESERO`. Créalos en Odoo en el campo `default_code` para que los pedidos se mapeen correctamente. La lista completa está en `src/data/catalog.ts`.
+El catálogo del sitio usa SKUs como `PKG-BODA`, `PRD-SILLAS`, `SRV-DJ`, `STF-MESERO`. El seed los crea en Odoo en el campo `default_code` para que los pedidos se mapeen correctamente. La lista completa está en `src/data/catalog.ts`.
+
+### Odoo 20
+
+La integración fue probada con Odoo 20. Incluye compatibilidad con:
+
+- `create(vals_list)` de Odoo 20 (fallback automático desde `vals`).
+- `sale.order.line.tax_ids` (fallback desde `tax_id`).
+- `account.payment.payment_reference` y `date`.
+- `res.users.group_ids` (fallback desde `groups_id`).
+- Portal user sin `notification_type` (Odoo 20 solo lo permite para usuarios internos).
+
+El módulo **Inventario** no está instalado en la instancia actual; el catálogo y las ventas funcionan, pero el stock se mostrará vacío hasta instalarlo en Odoo.
 
 ### Odoo local opcional
 
@@ -258,6 +280,7 @@ npm.cmd run lint       # ESLint
 npm.cmd run typecheck  # TypeScript
 npm.cmd run test       # Vitest
 npm.cmd run odoo:check # diagnóstico Odoo
+npm.cmd run odoo:seed  # crear/actualizar catálogo en Odoo
 ```
 
 ---

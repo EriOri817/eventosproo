@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  AlertTriangle,
   Check,
   Clock3,
   Mail,
   PartyPopper,
   ReceiptText,
+  RotateCcw,
 } from "lucide-react";
 import { getStripeSession } from "@/lib/stripe";
 import { getOrderByRef } from "@/lib/odoo/repository";
@@ -30,6 +32,7 @@ export default async function CheckoutSuccessPage({
   let ref = typeof params.ref === "string" ? params.ref : "";
   let stripePaid = false;
   let stripeSessionId = sessionId;
+  let stripeError = false;
 
   if (sessionId && hasStripe()) {
     try {
@@ -38,6 +41,7 @@ export default async function CheckoutSuccessPage({
       ref = session.metadata?.orderRef || session.client_reference_id || ref;
       stripeSessionId = session.id;
     } catch (error) {
+      stripeError = true;
       console.error("[checkout success] No se pudo leer Stripe:", error);
     }
   }
@@ -48,7 +52,10 @@ export default async function CheckoutSuccessPage({
     order?.paymentStatus === "paid" ||
     order?.paymentStatus === "deposit_paid";
   const demo = isDemoMode();
-  const pendingDemo = demo && order && !paid;
+  const pendingDemo = demo && order && !paid && !stripeError;
+  const retryUrl = `/checkout/exito?session_id=${encodeURIComponent(
+    sessionId,
+  )}&ref=${encodeURIComponent(ref)}`;
 
   return (
     <section className="section-space">
@@ -57,20 +64,62 @@ export default async function CheckoutSuccessPage({
         <div className="mx-auto max-w-3xl">
           <div className="relative overflow-hidden rounded-[2.5rem] border border-ink/10 bg-white p-6 text-center shadow-xl sm:p-10">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lemon/30 blur-2xl" />
-            <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-aqua/10 text-aqua">
-              <PartyPopper className="h-10 w-10" />
+            <span
+              className={`mx-auto grid h-20 w-20 place-items-center rounded-full ${
+                stripeError && !paid
+                  ? "bg-amber-100 text-amber-700"
+                  : "bg-aqua/10 text-aqua"
+              }`}
+            >
+              {stripeError && !paid ? (
+                <AlertTriangle className="h-10 w-10" />
+              ) : (
+                <PartyPopper className="h-10 w-10" />
+              )}
             </span>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-magenta">
-              {paid ? "Pago recibido" : "Pedido creado"}
+              {paid
+                ? "Pago recibido"
+                : stripeError
+                  ? "Verificación pendiente"
+                  : "Pedido creado"}
             </p>
             <h1 className="mt-2 font-display text-4xl leading-[1.0] font-semibold tracking-[-0.05em] sm:text-5xl">
-              {paid ? "¡Tu evento ya tiene fecha!" : "Estamos confirmando tu pago."}
+              {paid
+                ? "¡Tu evento ya tiene fecha!"
+                : stripeError
+                  ? "No pudimos verificar el pago."
+                  : "Estamos confirmando tu pago."}
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted">
               {paid
                 ? "Recibimos tu pago y tu pedido quedó registrado. Te enviaremos los siguientes pasos por correo y un asesor te contactará para afinar detalles."
-                : "Si acabas de pagar, el webhook de Stripe puede tardar unos segundos en confirmar. Actualiza la página o revisa tu cuenta."}
+                : stripeError
+                  ? "Stripe no reconoce esta sesión con las claves actuales. Si el cargo sí se realizó, contáctanos con tu referencia. En desarrollo, reclama el sandbox de Stripe o usa tus propias claves."
+                  : "Si acabas de pagar, el webhook de Stripe puede tardar unos segundos en confirmar. Actualiza la página o revisa tu cuenta."}
             </p>
+
+            {stripeError && !paid ? (
+              <div className="mx-auto mt-5 max-w-lg rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left">
+                <p className="text-xs font-bold text-amber-900">
+                  No se pudo consultar la sesión de Stripe
+                </p>
+                <p className="mt-1 break-all text-[11px] leading-5 text-amber-800">
+                  Referencia del pedido: {ref || "no disponible"}
+                  <br />
+                  Sesión de pago: {stripeSessionId || "no disponible"}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Link href={retryUrl} className="btn-secondary btn-small">
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Reintentar verificación
+                  </Link>
+                  <Link href="/contacto" className="btn-primary btn-small">
+                    Contactar a un asesor
+                  </Link>
+                </div>
+              </div>
+            ) : null}
 
             {order ? (
               <div className="mx-auto mt-8 max-w-lg rounded-2xl border border-ink/10 bg-cream p-5 text-left">

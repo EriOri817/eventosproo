@@ -228,10 +228,15 @@ function notePayload(input: CreateOrderInput, totals: ReturnType<typeof calculat
 
 function parseNote(note: string | false | null | undefined) {
   if (!note) return null;
-  const marker = note.indexOf("[eventospro]");
+  // Odoo guarda note como HTML; quitamos etiquetas antes de leer el JSON.
+  const clean = note.replace(/<[^>]*>/g, "").trim();
+  const marker = clean.indexOf("[eventospro]");
   if (marker === -1) return null;
+  const raw = clean.slice(marker + "[eventospro]".length).trim();
+  const jsonEnd = raw.lastIndexOf("}");
+  if (jsonEnd === -1) return null;
   try {
-    return JSON.parse(note.slice(marker + "[eventospro]".length).trim()) as {
+    return JSON.parse(raw.slice(0, jsonEnd + 1)) as {
       siteRef?: string;
       event?: EventDetails;
       items?: CartItem[];
@@ -261,7 +266,6 @@ async function ensurePartner(input: CreateOrderInput) {
     name: input.customer.name,
     email: input.customer.email,
     phone: input.customer.phone,
-    company_type: input.customer.company ? "company" : "person",
     is_company: Boolean(input.customer.company),
     vat: input.customer.rfc || false,
     street: input.customer.address || false,
@@ -427,13 +431,8 @@ async function createOdooSaleOrder(
   const partnerId = await ensurePartner(input);
   const taxId = await findIvaTaxId();
 
-  const orderId = await odooCreate("sale.order", {
-    partner_id: partnerId,
-    commitment_date: `${input.event.date} ${input.event.startTime}:00`,
-    client_order_ref: input.ref,
-    origin: "EventosPro",
-    note: notePayload(input, totals),
-    order_line: input.items.map((item) => {
+  const buildOrderLines = (taxField: "tax_id" | "tax_ids") =>
+    input.items.map((item) => {
       const quantity =
         item.kind === "staff"
           ? item.quantity * Math.max(1, item.hours ?? 4)
@@ -449,11 +448,36 @@ async function createOdooSaleOrder(
               : item.name,
           product_uom_qty: quantity,
           price_unit: item.unitPrice,
-          tax_id: [[6, 0, [taxId]]],
+          [taxField]: [[6, 0, [taxId]]],
         },
       ];
-    }),
-  });
+    });
+
+  const orderPayload = {
+    partner_id: partnerId,
+    commitment_date: `${input.event.date} ${input.event.startTime}:00`,
+    client_order_ref: input.ref,
+    origin: "EventosPro",
+    note: notePayload(input, totals),
+  };
+
+  let orderId: number;
+  try {
+    orderId = await odooCreate("sale.order", {
+      ...orderPayload,
+      order_line: buildOrderLines("tax_id"),
+    });
+  } catch (error) {
+    // Odoo 20 renombró tax_id a tax_ids en sale.order.line.
+    if (error instanceof OdooError && /tax_id/i.test(error.message)) {
+      orderId = await odooCreate("sale.order", {
+        ...orderPayload,
+        order_line: buildOrderLines("tax_ids"),
+      });
+    } else {
+      throw error;
+    }
+  }
 
   await odooAction("sale.order", "action_confirm", [orderId]);
   const [record] = await odooRead<OdooSaleOrder>(
@@ -793,9 +817,9 @@ async function recordOdooPayment(
       partner_id: order.partner_id ? order.partner_id[0] : false,
       amount,
       journal_id: journals[0].id,
-      ref: `Stripe ${stripeSessionId}`,
+      payment_reference: `Stripe ${stripeSessionId}`,
       memo: `EventosPro · ${order.name}`,
-      payment_date: new Date().toISOString().slice(0, 10),
+      date: new Date().toISOString().slice(0, 10),
     });
     await odooAction("account.payment", "action_post", [paymentId]);
   } catch (error) {

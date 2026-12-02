@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "odoo:check": "node scripts/odoo-check.mjs",
+    "odoo:seed": "node scripts/odoo-seed.mjs",
     "test": "vitest run"
   },
   "engines": {
